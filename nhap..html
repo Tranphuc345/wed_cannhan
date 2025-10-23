@@ -1,0 +1,300 @@
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Shop Thời Trang & Mỹ Phẩm</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Montserrat", sans-serif;
+      }
+
+      body {
+        background-color: #f9f9f9;
+      }
+
+      /* Header */
+      header {
+        background-color: #f8b9d4;
+        padding: 20px;
+        text-align: center;
+        color: white;
+      }
+      header h1 {
+        font-size: 2.5em;
+      }
+
+      /* Navigation */
+      nav {
+        background-color: #333;
+        padding: 10px;
+        text-align: center;
+      }
+      nav a {
+        color: white;
+        margin: 0 20px;
+        text-decoration: none;
+        font-size: 1.1em;
+      }
+      nav a:hover {
+        color: #f8b9d4;
+      }
+
+      /* Banner */
+      .banner {
+        background: url("https://images.unsplash.com/photo-1515886657613-9f3515b0c78f")
+          no-repeat center;
+        background-size: cover;
+        padding: 100px 20px;
+        text-align: center;
+        color: white;
+      }
+      .banner h2 {
+        font-size: 2.5em;
+        margin-bottom: 10px;
+      }
+      .banner button {
+        background-color: #f8b9d4;
+        border: none;
+        padding: 10px 20px;
+        color: white;
+        font-size: 1em;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      .banner button:hover {
+        background-color: #e89abc;
+      }
+
+      /* Products */
+      .products {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        padding: 20px;
+      }
+      .product-card {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 200px;
+        text-align: center;
+        padding: 10px;
+      }
+      .product-card img {
+        width: 100%;
+        border-radius: 10px;
+      }
+      .product-card h3 {
+        font-size: 1.2em;
+        margin: 10px 0;
+      }
+      .product-card p {
+        color: #555;
+      }
+      .product-card button {
+        background-color: #f8b9d4;
+        border: none;
+        padding: 8px 15px;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      .product-card button:hover {
+        background-color: #e89abc;
+      }
+
+      /* Cart */
+      #cart {
+        padding: 20px;
+        background-color: #fff;
+        margin: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+      #cart h2 {
+        text-align: center;
+      }
+      #cart-items {
+        margin: 10px 0;
+      }
+      #cart-total {
+        font-weight: bold;
+      }
+
+      /* Contact Form */
+      #contact {
+        padding: 20px;
+        background-color: #f1f1f1;
+        margin: 20px;
+        border-radius: 10px;
+      }
+      #contact form {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        max-width: 400px;
+        margin: 0 auto;
+      }
+      #contact input,
+      #contact textarea {
+        padding: 10px;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+      }
+      #contact button {
+        background-color: #f8b9d4;
+        border: none;
+        padding: 10px;
+        color: white;
+        cursor: pointer;
+        border-radius: 5px;
+      }
+      #contact button:hover {
+        background-color: #e89abc;
+      }
+
+      /* Footer */
+      footer {
+        background-color: #333;
+        color: white;
+        text-align: center;
+        padding: 10px;
+        position: relative;
+        bottom: 0;
+        width: 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Header -->
+    <header>
+      <h1>Shop Thời Trang & Mỹ Phẩm</h1>
+    </header>
+
+    <!-- Navigation -->
+    <nav>
+      <a href="#home">Trang chủ</a>
+      <a href="#products">Sản phẩm</a>
+      <a href="#cart">Giỏ hàng</a>
+      <a href="#contact">Liên hệ</a>
+    </nav>
+
+    <!-- Banner -->
+    <div class="banner">
+      <h2>Khám phá phong cách của bạn!</h2>
+      <p>Mua sắm quần áo và mỹ phẩm thời thượng với giá cực tốt!</p>
+      <button onclick="scrollToProducts()">Mua ngay</button>
+    </div>
+
+    <!-- Products -->
+    <section id="products" class="products">
+      <div class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1583743814966-8936f5b7be1a"
+          alt="Áo thun"
+        />
+        <h3>Áo thun thời trang</h3>
+        <p>250.000 VNĐ</p>
+        <button onclick="addToCart('Áo thun thời trang', 250000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1618378536096-221e7b3e5b5d"
+          alt="Son môi"
+        />
+        <h3>Son môi cao cấp</h3>
+        <p>350.000 VNĐ</p>
+        <button onclick="addToCart('Son môi cao cấp', 350000)">
+          Thêm vào giỏ
+        </button>
+      </div>
+      <div class="product-card">
+        <img
+          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c"
+          alt="Váy dạ hội"
+        />
+        <h3>Váy dạ hội</h3>
+        <p>1.200.000 VNĐ</p>
+        <button onclick="addToCart('Váy dạ hội', 1200000)">Thêm vào giỏ</button>
+      </div>
+    </section>
+
+    <!-- Cart -->
+    <section id="cart">
+      <h2>Giỏ hàng</h2>
+      <div id="cart-items"></div>
+      <p id="cart-total">Tổng cộng: 0 VNĐ</p>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contact">
+      <h2>Liên hệ với chúng tôi</h2>
+      <form id="contact-form">
+        <input type="text" id="name" placeholder="Họ và tên" required />
+        <input type="email" id="email" placeholder="Email" required />
+        <textarea
+          id="message"
+          placeholder="Tin nhắn"
+          rows="5"
+          required
+        ></textarea>
+        <button type="submit">Gửi</button>
+      </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+      <p>
+        Liên hệ: 0123 456 789 | Email: shop@example.com | Zalo: @ShopThoiTrang
+      </p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+      let cart = [];
+      let total = 0;
+
+      // Hàm thêm sản phẩm vào giỏ hàng
+      function addToCart(name, price) {
+          cart.push({ name, price });
+          total += price;
+          updateCart();
+      }
+
+      // Hàm cập nhật giỏ hàng
+      function updateCart() {
+          const cartItems = document.getElementById('cart-items');
+          const cartTotal = document.getElementById('cart-total');
+          cartItems.innerHTML = '';
+          cart.forEach(item => {
+              const li = document.createElement('li');
+              li.textContent = ${item.name} - ${item.price.toLocaleString()} VNĐ;
+              cartItems.appendChild(li);
+          });
+          cartTotal.textContent = Tổng cộng: ${total.toLocaleString()} VNĐ;
+      }
+
+      // Hàm cuộn đến danh sách sản phẩm
+      function scrollToProducts() {
+          document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+      }
+
+      // Xử lý form liên hệ
+      document.getElementById('contact-form').addEventListener('submit', function(e) {
+          e.preventDefault();
+          const name = document.getElementById('name').value;
+          const email = document.getElementById('email').value;
+          const message = document.getElementById('message').value;
+          alert(Cảm ơn ${name}! Tin nhắn của bạn đã được gửi.);
+          this.reset();
+      });
+    </script>
+  </body>
+</html>
+Đã
